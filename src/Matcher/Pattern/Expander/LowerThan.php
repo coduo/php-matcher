@@ -41,7 +41,7 @@ final class LowerThan implements PatternExpander
     {
         $this->backtrace->expanderEntrance(self::NAME, $value);
 
-        if (!\is_float($value) && !\is_int($value)) {
+        if (!\is_float($value) && !\is_int($value) && !\is_numeric($value)) {
             $this->error = \sprintf('Value "%s" is not a valid number.', new StringConverter($value));
             $this->backtrace->expanderFailed(self::NAME, $value, $this->error);
 

@@ -17,6 +17,7 @@ class LowerThanTest extends TestCase
             [-10.5, -20, true],
             [1, 10, false],
             [1, 1, false],
+            [20, '10', true],
         ];
     }
 
@@ -25,6 +26,7 @@ class LowerThanTest extends TestCase
         return [
             [1, 'ipsum lorem', 'Value "ipsum lorem" is not a valid number.'],
             [5, 10, 'Value "10" is not lower than "5".'],
+            [5, '10', 'Value "10" is not lower than "5".'],
             [5, 5, 'Value "5" is not lower than "5".'],
         ];
     }

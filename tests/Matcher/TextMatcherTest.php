@@ -33,6 +33,16 @@ class TextMatcherTest extends TestCase
                 true,
             ],
             [
+                '/users/3/active',
+                '/users/@integer@.lowerThan(5)/active',
+                true,
+            ],
+            [
+                '/users/7/active',
+                '/users/@integer@.lowerThan(5)/active',
+                false,
+            ],
+            [
                 '/user/ebd1fb0e-45ae-11e8-842f-0ed5f89f718b/profile',
                 '/user/@uuid@/@string@',
                 true,
