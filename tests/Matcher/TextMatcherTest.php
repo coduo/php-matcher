@@ -57,6 +57,31 @@ class TextMatcherTest extends TestCase
                 '/user/@ulid@/@string@',
                 false,
             ],
+            [
+                'a b',
+                '@string@ @string@.startsWith("b")',
+                true,
+            ],
+            [
+                'a c',
+                '@string@ @string@.startsWith("b")',
+                false,
+            ],
+            [
+                'ab ac',
+                '@string@.startsWith("a") @string@.startsWith("a").endsWith("c")',
+                true,
+            ],
+            [
+                'ab ad',
+                '@string@.startsWith("a") @string@.startsWith("a").endsWith("c")',
+                false,
+            ],
+            [
+                'a b',
+                '@string@ @string@',
+                true,
+            ],
         ];
     }
 

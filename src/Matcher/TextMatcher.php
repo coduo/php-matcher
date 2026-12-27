@@ -135,17 +135,22 @@ final class TextMatcher extends Matcher
     private function replaceTypePatternsWithPlaceholders(string &$patternRegex) : array
     {
         $patternsReplacedWithRegex = [];
-        \preg_match_all(self::PATTERN_REGEXP, $patternRegex, $matches);
+        $replacedPatternRegex = \preg_replace_callback(
+            self::PATTERN_REGEXP,
+            function (array $matches) use (&$patternsReplacedWithRegex) : string {
+                $placeholder = \sprintf(self::PATTERN_REGEXP_PLACEHOLDER_TEMPLATE, \count($patternsReplacedWithRegex));
+                $patternsReplacedWithRegex[] = $this->parser->parse($matches[0]);
 
-        foreach ($matches[0] as $index => $typePatternString) {
-            $typePattern = $this->parser->parse($typePatternString);
-            $patternsReplacedWithRegex[] = $typePattern;
-            $patternRegex = \str_replace(
-                $typePatternString,
-                \sprintf(self::PATTERN_REGEXP_PLACEHOLDER_TEMPLATE, $index),
-                $patternRegex
-            );
+                return $placeholder;
+            },
+            $patternRegex
+        );
+
+        if ($replacedPatternRegex === null) {
+            return [];
         }
+
+        $patternRegex = $replacedPatternRegex;
 
         return $patternsReplacedWithRegex;
     }
