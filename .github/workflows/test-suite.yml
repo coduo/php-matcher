@@ -25,10 +25,10 @@ jobs:
         symfony-version:
           - "6.4.*"
           - "7.4.*"
-          - "8.0.*"
+          - "8.2.*"
         exclude:
           - php-version: 8.3
-            symfony-version: "8.0.*"
+            symfony-version: "8.2.*"
 
     steps:
       - name: "Checkout"
