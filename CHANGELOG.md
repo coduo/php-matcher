@@ -1,7 +1,10 @@
-## [Unreleased] - 2026-05-28
+## [Unreleased] - 2026-12-28
 
 ### Changed
 - [52ef1b](https://github.com/coduo/php-matcher/commit/52ef1bf1443efbc3356bd52f860b6a7ec3c2860a) - **refactor: updated dependencies** - [@norberttech](https://github.com/norberttech)
+
+### Fixed
+- [#557](https://github.com/coduo/php-matcher/pull/557) - **Test suite failing to install Symfony 8.0, it now uses 8.2** - [@dragosprotung](https://github.com/dragosprotung)
 
 ## [6.0.18] - 2025-12-08
 
@@ -658,6 +661,7 @@
 - @defrag
 - @domis86
 - @dotdevru
+- @dragosprotung
 - @drymek
 - @eliecharra
 - @Gamesh
