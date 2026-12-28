@@ -4,6 +4,7 @@
 - [52ef1b](https://github.com/coduo/php-matcher/commit/52ef1bf1443efbc3356bd52f860b6a7ec3c2860a) - **refactor: updated dependencies** - [@norberttech](https://github.com/norberttech)
 
 ### Fixed
+- [#555](https://github.com/coduo/php-matcher/pull/555) - **Matching text when a pattern is repeated later with more expanders** - [@dragosprotung](https://github.com/dragosprotung)
 - [#556](https://github.com/coduo/php-matcher/pull/556) - **lowerThan expander rejecting numeric strings, so it never matched in texts** - [@dragosprotung](https://github.com/dragosprotung)
 - [#557](https://github.com/coduo/php-matcher/pull/557) - **Test suite failing to install Symfony 8.0, it now uses 8.2** - [@dragosprotung](https://github.com/dragosprotung)
 
