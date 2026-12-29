@@ -18,6 +18,8 @@ class EndsWithTest extends TestCase
             ['', 'lorem ipsum', true],
             ['ipsum', 'lorem ipsum', true],
             ['lorem', 'lorem ipsum', false],
+            ['0', 'lorem ipsum', false],
+            ['0', '10', true],
         ];
     }
 

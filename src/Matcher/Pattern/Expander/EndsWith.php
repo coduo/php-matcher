@@ -44,7 +44,7 @@ final class EndsWith implements PatternExpander
             return false;
         }
 
-        if (empty($this->stringEnding)) {
+        if ('' === $this->stringEnding) {
             $this->backtrace->expanderSucceed(self::NAME, $value);
 
             return true;
