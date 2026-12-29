@@ -1,5 +1,8 @@
 ## [Unreleased] - 2026-12-29
 
+### Added
+- [#558](https://github.com/coduo/php-matcher/pull/558) - **PHP 8.6 support** - [@dragosprotung](https://github.com/dragosprotung)
+
 ### Changed
 - [52ef1b](https://github.com/coduo/php-matcher/commit/52ef1bf1443efbc3356bd52f860b6a7ec3c2860a) - **refactor: updated dependencies** - [@norberttech](https://github.com/norberttech)
 
