@@ -18,6 +18,8 @@ class StartsWithTest extends TestCase
             ['', 'lorem ipsum', true],
             ['lorem', 'lorem ipsum', true],
             ['ipsum', 'lorem ipsum', false],
+            ['0', 'lorem ipsum', false],
+            ['0', '01', true],
         ];
     }
 

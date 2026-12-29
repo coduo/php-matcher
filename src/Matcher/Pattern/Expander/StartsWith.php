@@ -44,7 +44,7 @@ final class StartsWith implements PatternExpander
             return false;
         }
 
-        if (empty($this->stringBeginning)) {
+        if ('' === $this->stringBeginning) {
             $this->backtrace->expanderSucceed(self::NAME, $value);
 
             return true;
