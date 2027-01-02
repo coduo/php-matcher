@@ -115,11 +115,18 @@ final class ArrayMatcher extends Matcher
         $pattern = null;
         $previousPattern = null;
 
-        if (\in_array(self::ARRAY_PREVIOUS_PATTERN_REPEAT, $patterns, true)) {
-            $patterns = \array_merge(
-                \array_replace($patterns, [\array_search(self::ARRAY_PREVIOUS_PATTERN_REPEAT, $patterns, true) => self::ARRAY_PREVIOUS_PATTERN]),
-                \array_fill(0, \count($values) - \count($patterns), self::ARRAY_PREVIOUS_PATTERN)
-            );
+        $repeatKey = \array_search(self::ARRAY_PREVIOUS_PATTERN_REPEAT, $patterns, true);
+
+        if ($repeatKey !== false) {
+            $patterns[$repeatKey] = self::ARRAY_PREVIOUS_PATTERN;
+            $missingPatterns = \count($values) - \count($patterns);
+
+            if ($missingPatterns >= 0) {
+                $patterns = \array_merge($patterns, \array_fill(0, $missingPatterns, self::ARRAY_PREVIOUS_PATTERN));
+            } elseif (!\array_key_exists($repeatKey, $values)) {
+                // No value is left to match against the previous pattern.
+                unset($patterns[$repeatKey]);
+            }
         }
 
         foreach ($values as $key => $value) {

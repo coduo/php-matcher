@@ -108,6 +108,22 @@ class ArrayMatcherTest extends TestCase
                 $simpleArrPattern,
             ],
             [['foo[key]' => 'value'], ['foo[key]' => '@string@']],
+            'previous repeat with a single element' => [
+                [['id' => 1]],
+                [['id' => '@integer@'], '@array_previous_repeat@'],
+            ],
+            'previous repeat with a single element on two levels' => [
+                ['items' => [['images' => [['id' => 1]]]]],
+                ['items' => [['images' => [['id' => '@integer@'], '@array_previous_repeat@']], '@array_previous_repeat@']],
+            ],
+            'previous repeat after two different elements' => [
+                [['id' => 1], ['name' => 'Norbert']],
+                [['id' => '@integer@'], ['name' => '@string@'], '@array_previous_repeat@'],
+            ],
+            'previous repeat before a missing optional element' => [
+                [['id' => 1], ['id' => 2]],
+                [['id' => '@integer@'], '@array_previous_repeat@', '@string@.optional()'],
+            ],
         ];
     }
 
@@ -193,6 +209,21 @@ class ArrayMatcherTest extends TestCase
                 ],
                 $simpleDiff,
                 'Value "Foobar" does not match pattern "Orzechowicz" at path: "[users][0][lastName]"',
+            ],
+            'previous repeat with a single element that does not match' => [
+                [['id' => 'one']],
+                [['id' => '@integer@'], '@array_previous_repeat@'],
+                'Value "one" does not match pattern "@integer@" at path: "[0][id]"',
+            ],
+            'previous repeat without the element it repeats' => [
+                [],
+                [['id' => '@integer@'], '@array_previous_repeat@'],
+                "There is no element under path [id] in value.\nThere is no element under path [0] in value.",
+            ],
+            'explicit previous without an element' => [
+                [['id' => 1]],
+                [['id' => '@integer@'], '@array_previous@', '@array_previous_repeat@'],
+                'There is no element under path [1] in value.',
             ],
         ];
     }
